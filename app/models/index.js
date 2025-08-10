@@ -9,7 +9,7 @@ const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
   host: dbConfig.HOST,            // Dirección del servidor (host) de la base de datos
   dialect: dbConfig.dialect,      // El tipo de base de datos, en este caso 'postgres'
 
-  // Configuraciones específicas del dialecto (PostgreSQL), incluyendo la conexión segura SSL
+  // Configuraciones específicas del dialecto (PostgreSQL), incluyendo la conexión segura SSL, Para Neon Debemos trabajarlo asi, anteriormente lo deje en el Pool y envio la correcion
   dialectOptions: {
     ssl: {
       require: true,              // Indica que la conexión debe usar SSL obligatoriamente
