@@ -26,19 +26,19 @@ exports.create = (req, res) => {
     };
 
     // Save a new tipo (Pelicula/Serie) into the database
-    Netflix.create(tipo)
+    Netflix.create(pelicula)
         .then(data => {
             res.send(data);
         })
         .catch(err => {
             res.status(500).send({
                 message:
-                    err.message || "Some error occurred while creating the tipo."
+                    err.message || "Some error occurred while creating the pelicula."
             });
         });
 };
 
-// Retrieve all tipo from the database.
+// Retrieve all pelicula from the database.
 exports.findAll = (req, res) => {
     const nombre = req.query.nombre;
     var condition = nombre ? { nombre: { [Op.iLike]: `%${nombre}%` } } : null;
@@ -50,12 +50,12 @@ exports.findAll = (req, res) => {
         .catch(err => {
             res.status(500).send({
                 message:
-                    err.message || "Some error occurred while retrieving tipos."
+                    err.message || "Some error occurred while retrieving peliculas."
             });
         });
 };
 
-// Find a single tipo with an id
+// Find a single pelicula with an id
 exports.findOne = (req, res) => {
     const id = req.params.id;
 
@@ -70,7 +70,7 @@ exports.findOne = (req, res) => {
         });
 };
 
-// Update a tipo by the id in the request
+// Update a pelicula by the id in the request
 exports.update = (req, res) => {
     const id = req.params.id;
 
@@ -80,11 +80,11 @@ exports.update = (req, res) => {
         .then(num => {
             if (num == 1) {
                 res.send({
-                    message: "Tipo was updated successfully."
+                    message: "Pelicula was updated successfully."
                 });
             } else {
                 res.send({
-                    message: `Cannot update tipo with id=${id}. Maybe tipo was not found or req.body is empty!`
+                    message: `Cannot update pelicula with id=${id}. Maybe pelicula was not found or req.body is empty!`
                 });
             }
         })
@@ -95,7 +95,7 @@ exports.update = (req, res) => {
         });
 };
 
-// Delete a tipo with the specified id in the request
+// Delete a pelicula with the specified id in the request
 exports.delete = (req, res) => {
     const id = req.params.id;
     // utilizamos el metodo destroy para eliminar el objeto mandamos la condicionante where id = parametro que recibimos 
@@ -105,34 +105,34 @@ exports.delete = (req, res) => {
         .then(num => {
             if (num == 1) {
                 res.send({
-                    message: "Tipo was deleted successfully!"
+                    message: "Pelicula was deleted successfully!"
                 });
             } else {
                 res.send({
-                    message: `Cannot delete tipo with id=${id}. El tipo no fue encontado!`
+                    message: `Cannot delete pelicula with id=${id}. El pelicula no fue encontado!`
                 });
             }
         })
         .catch(err => {
             res.status(500).send({
-                message: "Could not delete tipo with id=" + id
+                message: "Could not delete pelicula with id=" + id
             });
         });
 };
 
-// Delete all tipos from the database.
+// Delete all peliculas from the database.
 exports.deleteAll = (req, res) => {
     Netflix.destroy({
         where: {},
         truncate: false
     })
         .then(nums => {
-            res.send({ message: `${nums} tipos were deleted successfully!` });
+            res.send({ message: `${nums} peliculas were deleted successfully!` });
         })
         .catch(err => {
             res.status(500).send({
                 message:
-                    err.message || "Some error occurred while removing all tipos."
+                    err.message || "Some error occurred while removing all peliculas."
             });
         });
 };
