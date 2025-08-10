@@ -3,7 +3,7 @@ const db = require("../models");
 const Netflix = db.netflix;
 const Op = db.Sequelize.Op;
 
-// Create and Save a new Client
+// Create and Save a new netflix
 exports.create = (req, res) => {
     // Validamos que dentro del  request no venga vacio el nombre, de lo contrario returna error
     if (!req.body.nombre || !req.body.sinopsis || !req.body.actores || !req.body.duracion || !req.body.tipo || !req.body.categoria || !req.body.añolanzamiento || !req.body.top) {
@@ -13,8 +13,8 @@ exports.create = (req, res) => {
         return;
     }
 
-    // Create a Client, definiendo una variable con la estructura del reques para luego solo ser enviada como parametro mas adelante. 
-    const cliente = {
+    // Create a pelicula, definiendo una variable con la estructura del reques para luego solo ser enviada como parametro mas adelante. 
+    const pelicula = {
         nombre: req.body.nombre,
         sinopsis: req.body.sinopsis,
         actores: req.body.actores,
@@ -43,7 +43,7 @@ exports.findAll = (req, res) => {
     const nombre = req.query.nombre;
     var condition = nombre ? { nombre: { [Op.iLike]: `%${nombre}%` } } : null;
 
-    Cliente.findAll({ where: condition })
+    pelicula.findAll({ where: condition })
         .then(data => {
             res.send(data);
         })
